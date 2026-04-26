@@ -1,24 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import About from "./components/About";
+import Blogs from "./components/Blogs";
+import Doctors from "./components/Doctors";
+import Footer from "./components/Footer";
+import Home from "./components/Home";
+import Navbar from "./components/Navbar";
+import Services from "./components/Services";
+import Contact from "./models/Contact";
 
 function App() {
+  const [isContactFormVisible, setContactFormVisible] = useState(false);
+
+  const openContactForm = () => setContactFormVisible(true);
+  const closeContactForm = () => setContactFormVisible(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar openContactForm={openContactForm} />
+
+      <main>
+        <div id="home">
+          <Home onContactUsClick={openContactForm} />
+        </div>
+        <div id="about">
+          <About />
+        </div>
+        <div id="services">
+          <Services />
+        </div>
+        <div id="doctors">
+          <Doctors />
+        </div>
+        <div id="blogs">
+          <Blogs />
+        </div>
+      </main>
+
+      <Footer />
+
+      {isContactFormVisible && <Contact closeForm={closeContactForm} />}
+    </>
   );
 }
 

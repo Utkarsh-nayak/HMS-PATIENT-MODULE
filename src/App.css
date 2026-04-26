@@ -36,3 +36,14 @@
     transform: rotate(360deg);
   }
 }
+.home-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('assets/image.png') no-repeat center center / cover;
+  opacity: 0.5; /* Adjust opacity as needed */
+  z-index: -1; /* Ensure it is behind the content */
+}
